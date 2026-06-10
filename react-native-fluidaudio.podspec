@@ -18,8 +18,12 @@ Pod::Spec.new do |s|
   # React Native dependencies
   s.dependency "React-Core"
 
-  # FluidAudio dependency (fetched from GitHub)
-  s.dependency "FluidAudio", "~> 0.7"
+  # FluidAudio dependency.
+  # NOTE: CocoaPods trunk only publishes FluidAudio up to 0.7.8. To use newer
+  # FluidAudio (>= 0.8, currently 0.15.x) the consuming app must point the
+  # `FluidAudio` pod at a git tag (or use cocoapods-spm), since the version is
+  # not on trunk. The relaxed constraint below accepts those newer versions.
+  s.dependency "FluidAudio", ">= 0.7"
 
   s.ios.frameworks = "CoreML", "AVFoundation", "Accelerate", "UIKit"
 
